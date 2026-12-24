@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MedCare POS — Single-Store Pharmacy Billing & GST Inventory System (MERN)
 
 A complete **MERN stack (JavaScript)** web application for a single retail pharmacy in India featuring:
@@ -72,3 +73,7 @@ npm run build  # Builds production React bundle inside client/dist
 - **`F2`** — Focus medicine/salt/barcode search box
 - **`Enter`** — Add top matching medicine (FEFO batch) to cart
 - **`F9`** — Open checkout modal
+=======
+# Pharmacy-Billing-and-Inventory-Management-System
+A full-stack Pharmacy Billing and Inventory Management System built using the MERN stack.
+>>>>>>> aa0fcf13e72628bea89c53e985a8b6726bfc4e03

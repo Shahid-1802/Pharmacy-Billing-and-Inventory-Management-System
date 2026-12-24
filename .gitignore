@@ -1,6 +1,24 @@
 node_modules/
+<<<<<<< HEAD
 dist/
 .env
 *.log
 coverage/
 .DS_Store
+=======
+client/node_modules/
+server/node_modules/
+
+.env
+.env.*
+!.env.example
+
+dist/
+build/
+
+coverage/
+*.log
+
+.DS_Store
+Thumbs.db
+>>>>>>> aa0fcf13e72628bea89c53e985a8b6726bfc4e03
