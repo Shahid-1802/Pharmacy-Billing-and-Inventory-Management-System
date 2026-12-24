@@ -78,6 +78,10 @@ npm run build  # Builds production React bundle inside client/dist
 A full-stack Pharmacy Billing and Inventory Management System built using the MERN stack.
 >>>>>>> aa0fcf13e72628bea89c53e985a8b6726bfc4e03
 
+Code0 was used as an AI-assisted development tool during the review, analysis, debugging and improvement of the Pharmacy Billing and Inventory Management System.
+
+The following development activities were performed using Code0:
+
 Analyze my Pharmacy Billing System project.
 
 Explain:
