@@ -77,3 +77,50 @@ npm run build  # Builds production React bundle inside client/dist
 # Pharmacy-Billing-and-Inventory-Management-System
 A full-stack Pharmacy Billing and Inventory Management System built using the MERN stack.
 >>>>>>> aa0fcf13e72628bea89c53e985a8b6726bfc4e03
+
+Analyze my Pharmacy Billing System project.
+
+Explain:
+1. Frontend and backend architecture.
+2. Purpose of important folders and files.
+3. How React communicates with Express APIs.
+4. How MongoDB is integrated.
+5. Authentication and authorization workflow.
+
+
+Review the backend APIs of my Pharmacy Billing System.
+
+Analyze:
+1. Express routes and controllers.
+2. Request validation.
+3. Error handling.
+4. Authentication middleware.
+5. API response consistency.
+
+Identify potential issues and suggest improvements.
+
+Review the React frontend of my Pharmacy Billing System.
+
+Analyze:
+1. Component structure.
+2. React hooks usage.
+3. State management.
+4. API integration.
+5. Form validation.
+6. Error and loading states.
+
+Identify unnecessary code duplication and possible improvements.
+
+Perform a code review and testing analysis of my Pharmacy Billing System.
+
+Focus on:
+1. Login and authentication.
+2. Role-based access control.
+3. Medicine inventory management.
+4. Billing calculations.
+5. GST calculations.
+6. API error handling.
+7. Invalid user inputs.
+
+Identify possible bugs and recommend test cases.
+
