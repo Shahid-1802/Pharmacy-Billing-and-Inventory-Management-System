@@ -1,0 +1,85 @@
+import { useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Plus } from 'lucide-react';
+import { api, getApiError } from '../api/client';
+import { formatMoney } from '../utils/format';
+
+const empty = { name: '', phone: '', gstin: '', stateCode: '', address: '' };
+
+export default function CustomersPage() {
+  const queryClient = useQueryClient();
+  const [form, setForm] = useState(empty);
+  const [show, setShow] = useState(false);
+  const [msg, setMsg] = useState('');
+
+  const { data: customers = [] } = useQuery({
+    queryKey: ['customers-list'],
+    queryFn: async () => (await api.get('/customers')).data.data,
+  });
+
+  const saveMutation = useMutation({
+    mutationFn: async () => (await api.post('/customers', form)).data,
+    onSuccess: () => {
+      setMsg('Customer saved.');
+      setForm(empty);
+      setShow(false);
+      queryClient.invalidateQueries({ queryKey: ['customers-list'] });
+    },
+    onError: (err) => setMsg(getApiError(err)),
+  });
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-xl font-bold text-slate-900">Customers & B2B Clinics</h1>
+          <p className="text-xs text-slate-500">Store regular patient contacts, GSTIN for B2B bills & credit balances</p>
+        </div>
+        <button onClick={() => setShow((v) => !v)} className="btn-primary">
+          <Plus className="h-4 w-4" /> Add Customer
+        </button>
+      </div>
+
+      {msg && <div className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs shadow-sm">{msg}</div>}
+
+      {show && (
+        <form onSubmit={(e) => { e.preventDefault(); saveMutation.mutate(); }} className="card grid gap-3 p-4 sm:grid-cols-3">
+          <input className="input" placeholder="Customer / Clinic Name *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+          <input className="input" placeholder="Phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+          <input className="input uppercase" placeholder="GSTIN (optional B2B)" value={form.gstin} onChange={(e) => setForm({ ...form, gstin: e.target.value.toUpperCase() })} />
+          <input className="input" placeholder="State Code (e.g. 27)" value={form.stateCode} onChange={(e) => setForm({ ...form, stateCode: e.target.value })} />
+          <input className="input sm:col-span-2" placeholder="Address" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} />
+          <div className="sm:col-span-3 flex justify-end gap-2">
+            <button type="button" onClick={() => setShow(false)} className="btn-secondary">Cancel</button>
+            <button type="submit" className="btn-primary">Save Customer</button>
+          </div>
+        </form>
+      )}
+
+      <div className="card overflow-x-auto">
+        <table className="w-full text-left text-xs">
+          <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
+            <tr>
+              <th className="px-4 py-3">Name</th>
+              <th className="px-4 py-3">Phone</th>
+              <th className="px-4 py-3">GSTIN</th>
+              <th className="px-4 py-3">Address</th>
+              <th className="px-4 py-3 text-right">Credit Due</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {customers.map((c) => (
+              <tr key={c._id}>
+                <td className="px-4 py-2.5 font-semibold">{c.name}</td>
+                <td className="px-4 py-2.5">{c.phone || '-'}</td>
+                <td className="px-4 py-2.5 font-mono">{c.gstin || '-'}</td>
+                <td className="px-4 py-2.5 text-slate-500">{c.address || '-'}</td>
+                <td className="px-4 py-2.5 text-right font-semibold">{formatMoney(c.creditBalancePaise)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

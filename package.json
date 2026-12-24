@@ -1,0 +1,14 @@
+{
+  "name": "pharmacy-billing-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Single-store MERN pharmacy billing software with inventory management and Indian GST compliance",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "build": "npm --prefix client run build",
+    "test": "npm --prefix server test",
+    "seed": "npm --prefix server run seed"
+  }
+}
